@@ -1,0 +1,15 @@
+{
+  "version": "63.0",
+  "release_date": "28 Nov 2026",
+  "download_url": "https://github.com/found-id/burung-puyuh-connection/releases",
+  "windows_exe": "BurungPuyuh-Desktop-Setup-v63.0.exe",
+  "windows_zip": "BurungPuyuh-Desktop-v63.0-Windows.zip",
+  "android_apk": "BurungPuyuh-v63.0-Android.apk",
+  "changelog": [
+    "Desktop Control Center v2 berbasis Windows Native Edge WebView2 (Per-Monitor V2 HiDPI tajam & frameless Gemini-style titlebar)",
+    "Invisible DOM Culling pada Chat & Log Aktivitas + animasi tekan springy GPU-accelerated",
+    "Offline-First Ed25519 License Engine (Starter / Pro / Founder Lifetime) & Auto-Update Checker",
+    "Android Signed Release Build dengan R8 Obfuscation & Resource Shrinking",
+    "1-Scan Barcode QR v3 (Wi-Fi LAN, Tailscale, Tunnel, Token 256-bit & Bluetooth MAC/Ch)"
+  ]
+}

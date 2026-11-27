@@ -1,22 +1,22 @@
 <div align="center">
 
-<img src="app_icon.png" alt="Burung Puyuh" width="88" height="88" />
+<img src="app_icon.png" alt="Burung Puyuh" width="92" height="92" />
 
 # Burung Puyuh
 
-**Ultra-Low-Latency Desktop Remote, 250Hz Gamepad Pro & Autonomous AI Control Center**
+**Ultra-Low-Latency Windows Desktop Remote, 250Hz Gamepad Pro & Autonomous AI Control Center**
 
-*Kendalikan Laptop Windows dari HP Android & Telegram dengan latensi sub-5ms, 1-Scan QR lintas jaringan, arsitektur WebView2 ringan, dan keamanan produksi 256-bit.*
+*Kendalikan Laptop Windows dari HP Android & Telegram dengan latensi sub-5ms, 1-Scan QR lintas jaringan, antarmuka WebView2 ringan, dan keamanan produksi 256-bit.*
 
 <p>
-  <img src="https://img.shields.io/badge/Release-v62.0-0F172A?style=flat-square" alt="Release v62.0" />
-  <img src="https://img.shields.io/badge/Desktop-Windows_11_%7C_WebView2-2563EB?style=flat-square&logo=windows11&logoColor=white" alt="Windows WebView2" />
-  <img src="https://img.shields.io/badge/Mobile-Android_%7C_Jetpack_Compose-059669?style=flat-square&logo=android&logoColor=white" alt="Android Compose" />
-  <img src="https://img.shields.io/badge/Backend-FastAPI_%2B_WebSocket_%2B_UDP-0D9488?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/Security-256--bit_%2B_HMAC--SHA256-1E293B?style=flat-square" alt="Security" />
+  <img src="https://img.shields.io/badge/Release-v63.0-0F172A?style=flat-square" alt="Release v63.0" />
+  <img src="https://img.shields.io/badge/Desktop-Windows_10%2F11_%7C_WebView2-2563EB?style=flat-square&logo=windows11&logoColor=white" alt="Windows WebView2" />
+  <img src="https://img.shields.io/badge/Mobile-Android_8%2B_%7C_Compose-059669?style=flat-square&logo=android&logoColor=white" alt="Android Compose" />
+  <img src="https://img.shields.io/badge/Security-256--bit_%2B_HMAC_%2B_Ed25519-1E293B?style=flat-square" alt="Security" />
+  <img src="https://img.shields.io/badge/License-All_Rights_Reserved-475569?style=flat-square" alt="License" />
 </p>
 
-[Fitur Utama](#fitur-utama) · [Arsitektur](#arsitektur-sistem) · [Keamanan](#keamanan-produksi) · [Instalasi Cepat](#instalasi-cepat) · [Dokumentasi](#dokumentasi)
+[Fitur Utama](#fitur-utama) · [Arsitektur](#arsitektur-sistem) · [Keamanan](#keamanan-produksi) · [Unduh & Pasang](#unduh--pasang) · [Dokumentasi](#dokumentasi)
 
 </div>
 
@@ -24,7 +24,7 @@
 
 ## Ringkasan
 
-**Burung Puyuh** adalah ekosistem kontrol jarak jauh dan asisten AI dua arah yang menghubungkan **Laptop Windows** dengan **HP Android** secara langsung tanpa bergantung pada server cloud perantara. Seluruh transport dirancang adaptif — berpindah mulus antara **Wi-Fi LAN**, **Tailscale VPN**, **Cloudflare Tunnel**, dan **Bluetooth RFCOMM** dalam hitungan milidetik.
+**Burung Puyuh** adalah ekosistem kontrol jarak jauh dan asisten AI dua arah yang menghubungkan **Laptop Windows** dengan **HP Android** secara langsung tanpa bergantung pada server cloud perantara. Transport jaringan berpindah secara adaptif antara **Wi-Fi LAN**, **Tailscale VPN**, **Cloudflare Tunnel**, dan **Bluetooth RFCOMM** dalam hitungan milidetik.
 
 ---
 
@@ -35,10 +35,10 @@
     <td width="50%" valign="top">
       <h3>Desktop Control Center v2 (WebView2)</h3>
       <ul>
-        <li>Antarmuka modern berbasis <strong>Windows Native Edge WebView2</strong> (HiDPI tajam, ringan, mode <em>Auto / Light / Dark / Black AMOLED</em>).</li>
+        <li>Antarmuka native <strong>Edge WebView2</strong> (Per-Monitor V2 HiDPI tajam, frameless titlebar minimalis, tema <em>Auto / Light / Dark / Black AMOLED</em>).</li>
         <li><strong>Ultra-Quiet System Tray</strong> &amp; dGPU idle preservation (D3Cold-friendly).</li>
         <li><strong>Invisible DOM Culling</strong> pada riwayat chat &amp; log aktivitas.</li>
-        <li>Notifikasi overlay floating real-time (UDP <code>8767</code>) &amp; Explorer Context Menu <em>Kirim ke HP</em>.</li>
+        <li>Notifikasi overlay floating real-time (UDP <code>8767</code>), Explorer Context Menu <em>Kirim ke HP</em>, Lisensi <strong>Ed25519</strong>, &amp; Auto-Updater.</li>
       </ul>
     </td>
     <td width="50%" valign="top">
@@ -60,9 +60,9 @@
 ```text
 +------------------------------------------+         WebSocket / HTTP / UDP (HMAC) / BT         +------------------------------------------+
 |        Android Native (Compose)          | <================================================> |          Windows 11 Laptop Host          |
-|  Screen Control • Gamepad Pro 250Hz      |        LAN  •  Tailscale  •  Tunnel  •  RFCOMM     |  api_server.py       (FastAPI / WS / BT) |
-|  AI Chat Sidebar • Devices Hub • Files   |                                                    |  agent_manager.py    (WebView2 + Tray)   |
-|  Obsidian Vault Sync • 1-Scan QR v3      |                                                    |  telegram_agent.py   (Gemini Key Pool)   |
+|  Screen Control • Gamepad Pro 250Hz      |        LAN  •  Tailscale  •  Tunnel  •  RFCOMM     |  Desktop Control Center (WebView2+Tray)  |
+|  AI Chat Sidebar • Devices Hub • Files   |                                                    |  Local High-Speed API / WS / UDP / BT    |
+|  Obsidian Vault Sync • 1-Scan QR v3      |                                                    |  Autonomous AI Agent (Gemini Key Pool)   |
 +------------------------------------------+                                                    +------------------------------------------+
 ```
 
@@ -70,25 +70,19 @@
 
 ## Keamanan Produksi
 
-- **Opt-In 120s Pairing Window**: PIN 6-digit dan endpoint pairing hanya aktif saat diminta pengguna.
-- **Per-Device 256-bit Tokens**: Setiap perangkat HP mendapatkan token unik dengan kemampuan **Cabut Akses (Revoke)** instan dari Desktop Control Center.
-- **UDP HMAC-SHA256**: Seluruh paket kontrol mouse & gamepad port `8766` ditandatangani HMAC untuk mencegah injeksi paket pada jaringan publik.
-- **Strict CORS, Rate Limiter & Sanitized Health**: Endpoint publik dibatasi tanpa mengekspos informasi sensitif jaringan lokal.
+- **Opt-In 120s Pairing Window**: PIN 6-digit dan endpoint pairing hanya aktif sementara saat dibuka pengguna.
+- **Per-Device 256-bit Tokens**: Setiap perangkat HP mendapatkan token unik dengan tombol **Cabut Akses (Revoke)** instan dari Desktop.
+- **UDP HMAC-SHA256**: Seluruh paket mouse & gamepad port `8766` ditandatangani HMAC untuk mencegah injeksi paket.
+- **Offline Ed25519 Licensing & R8 Release Build**: Verifikasi lisensi kriptografi offline dan build rilis Android ber-obfuscation R8.
+
+Lihat detail lengkap di [SECURITY.md](SECURITY.md).
 
 ---
 
-## Instalasi Cepat
+## Unduh & Pasang
 
-### 1. Windows Host (1-Klik Installer)
-Unduh dan jalankan `BurungPuyuh-Desktop-Setup-v62.0.exe` (atau jalankan dari source):
-
-```powershell
-pip install -r requirements.txt
-python agent_manager.py
-```
-
-### 2. Android Client
-Pasang `BurungPuyuh-v62.0-Android.apk`, buka tab **Pairing**, lalu scan **Barcode QR v3** yang tampil pada Desktop Control Center — seluruh jalur jaringan dan Bluetooth otomatis tersinkronisasi.
+1. **Windows Host**: Unduh `BurungPuyuh-Desktop-Setup-v63.0.exe` dari halaman [Releases](https://github.com/found-id/burung-puyuh-connection/releases) lalu jalankan installer 1-klik.
+2. **Android Client**: Pasang `BurungPuyuh-v63.0-Android.apk`, buka menu **Pairing**, lalu scan **Barcode QR v3** di layar Desktop — seluruh jalur jaringan & Bluetooth langsung tersinkronisasi otomatis.
 
 ---
 
@@ -96,12 +90,14 @@ Pasang `BurungPuyuh-v62.0-Android.apk`, buka tab **Pairing**, lalu scan **Barcod
 
 | Dokumen | Deskripsi |
 |---|---|
-| [DOKUMENTASI_SISTEM.md](DOKUMENTASI_SISTEM.md) | Arsitektur teknis lengkap, struktur modul, dan catatan rilis. |
 | [ARSITEKTUR_KONEKSI_BURUNG_PUYUH.pdf](ARSITEKTUR_KONEKSI_BURUNG_PUYUH.pdf) | Bedah visual seluruh metode koneksi (LAN, Tailscale, Tunnel, Bluetooth & Dual-Path Racing). |
-| [FITUR_DEVICES.md](FITUR_DEVICES.md) | Panduan Multi-Device Telemetry Hub & protokol sinkronisasi hemat daya. |
+| [DOKUMENTASI_SISTEM.md](DOKUMENTASI_SISTEM.md) | Arsitektur teknis lengkap dan spesifikasi modul. |
+| [FITUR_DEVICES.md](FITUR_DEVICES.md) | Panduan Multi-Device Telemetry Hub & protokol sinkronisasi hemat baterai. |
+| [CHANGELOG.md](CHANGELOG.md) | Riwayat pembaruan tiap rilis. |
+| [SECURITY.md](SECURITY.md) | Kebijakan keamanan & pelaporan kerentanan. |
 
 ---
 
 <div align="center">
-  <sub><strong>Burung Puyuh</strong> &copy; 2026 &mdash; All Rights Reserved. Hak cipta &amp; arsitektur sistem dilindungi; distribusi ulang atau modifikasi tanpa izin tertulis tidak diperkenankan.</sub>
+  <sub><strong>Burung Puyuh</strong> &copy; 2026 <a href="https://github.com/found-id">found-id</a> &mdash; All Rights Reserved. Lihat <a href="LICENSE">LICENSE</a>.</sub>
 </div>
