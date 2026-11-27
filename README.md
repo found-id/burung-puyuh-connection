@@ -79,9 +79,15 @@ Lihat detail lengkap di [SECURITY.md](SECURITY.md).
 
 ---
 
-## Unduh & Pasang
+## Unduh & Pasang (`v63.0`)
 
-1. **Windows Host**: Unduh `BurungPuyuh-Desktop-Setup-v63.0.exe` dari halaman [Releases](https://github.com/found-id/burung-puyuh-connection/releases) lalu jalankan installer 1-klik.
+| Platform | File Rilis | Ukuran | SHA-256 (Prefix) | Unduh |
+| :--- | :--- | :---: | :---: | :---: |
+| **Windows 10/11 (x64)** | `BurungPuyuh-Desktop-Setup-v63.0.exe` | 0.63 MB | `4740b193c8874308` | [Download .exe](https://github.com/found-id/burung-puyuh-connection/raw/main/releases/v63.0/BurungPuyuh-Desktop-Setup-v63.0.exe) |
+| **Windows Portable** | `BurungPuyuh-Desktop-v63.0-Windows.zip` | 0.50 MB | `d77ee457ab1d28bb` | [Download .zip](https://github.com/found-id/burung-puyuh-connection/raw/main/releases/v63.0/BurungPuyuh-Desktop-v63.0-Windows.zip) |
+| **Android 8.0+ (Release R8)** | `BurungPuyuh-v63.0-Android.apk` | 3.13 MB | `b112f4432df85676` | [Download .apk](https://github.com/found-id/burung-puyuh-connection/raw/main/releases/v63.0/BurungPuyuh-v63.0-Android.apk) |
+
+1. **Windows Host**: Unduh & jalankan `BurungPuyuh-Desktop-Setup-v63.0.exe` (atau lihat halaman [GitHub Releases](https://github.com/found-id/burung-puyuh-connection/releases)).
 2. **Android Client**: Pasang `BurungPuyuh-v63.0-Android.apk`, buka menu **Pairing**, lalu scan **Barcode QR v3** di layar Desktop — seluruh jalur jaringan & Bluetooth langsung tersinkronisasi otomatis.
 
 ---
